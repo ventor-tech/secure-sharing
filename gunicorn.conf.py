@@ -7,9 +7,18 @@ wsgi_app = 'wsgi:application'
 
 bind = os.environ.get('GUNICORN_BIND', '0.0.0.0:8000')
 
-# Mirrors the previous uWSGI setting of "one worker per core, plus one"
+# This app is light and I/O bound, so a few workers saturate it.
+#
+# The cap matters. Inside a container `multiprocessing.cpu_count()` reports
+# the *host* core count, so on a large machine this spawns dozens of always
+# resident workers and hundreds of MB at idle. The previous uWSGI config
+# used `cheaper = 1` and kept a single worker resident when idle.
+MAX_WORKERS = 4
 workers = int(
-    os.environ.get('GUNICORN_WORKERS', multiprocessing.cpu_count() + 1)
+    os.environ.get(
+        'GUNICORN_WORKERS',
+        min(multiprocessing.cpu_count() + 1, MAX_WORKERS)
+    )
 )
 
 # Recycle workers periodically to bound memory growth
