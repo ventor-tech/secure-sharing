@@ -1,0 +1,21 @@
+# Ruff configuration (replaces the previous flake8 setup)
+target-version = "py313"
+line-length = 79
+
+exclude = [
+    ".venv",
+    ".venv-*",
+    "venv",
+    "migrations",
+]
+
+[lint]
+select = [
+    "E",    # pycodestyle errors
+    "W",    # pycodestyle warnings
+    "F",    # pyflakes
+    "I",    # isort (import ordering)
+    "B",    # flake8-bugbear
+    "C4",   # flake8-comprehensions
+    "UP",   # pyupgrade
+]

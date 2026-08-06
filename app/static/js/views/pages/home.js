@@ -29,7 +29,7 @@ let Home = {
                     <div class="row pb-4">
                         <div class="col-md-5">
                             <label for="time-to-live">Auto-delete if not read after</label>
-                            <select class="form-control" id="time-to-live">
+                            <select class="form-select" id="time-to-live">
                                 <option value="600">10 minutes</option>
                                 <option value="3600">1 hour</option>
                                 <option value="86400" selected="selected">1 day</option>
@@ -48,11 +48,9 @@ let Home = {
 
                 <form id="success" class="d-none">                                
                     <div class="input-group mb-3">
-                        <label class="sr-only" for="url">URL</label>
+                        <label class="visually-hidden" for="url">URL</label>
                         <input type="text" class="form-control" id="url" placeholder="URL" aria-label="URL" readonly>
-                        <div class="input-group-append">
-                            <button type="submit" id="copy" class="btn btn-success">Copy</button>
-                        </div>
+                        <button type="submit" id="copy" class="btn btn-success">Copy</button>
                     </div>
                 </form>
             </section>

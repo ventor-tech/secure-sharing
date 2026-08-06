@@ -1,1 +1,33 @@
 .git
+.github
+.gitignore
+.dockerignore
+
+# Secrets are injected at runtime via compose `env_file`, never baked in
+.env
+
+# Local virtualenvs
+.venv
+.venv-*
+venv
+ENV
+
+# Python caches and test/lint artifacts
+__pycache__
+*.py[cod]
+.pytest_cache
+.ruff_cache
+.coverage
+.coverage.*
+htmlcov
+coverage.xml
+
+# Not needed in the runtime image
+tests
+docs
+*.md
+codecov.yml
+requirements-dev.txt
+
+# Local redis volume
+redis-data

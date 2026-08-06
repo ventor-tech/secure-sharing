@@ -8,16 +8,16 @@ Installation of SecureSharing is pretty simple.
 file to `.env` and change parameters if needed. One required parameter
 to change is `SECRET_KEY`.
 
+**NOTE** The `.env` file is read by the container at runtime and is never
+copied into the image, so changing it only requires a restart, not a rebuild.
+
 2. Build and run Docker containers.
 
-**NOTE** Check [this link](https://linuxize.com/post/how-to-install-and-use-docker-on-debian-9/)
-to find out how to install Docker on Debian 9.
-
-**NOTE** Check [this link](https://linuxize.com/post/how-to-install-and-use-docker-compose-on-debian-9/)
-to find out how to install docker-compose on Debian 9.
+**NOTE** Check [this link](https://docs.docker.com/engine/install/debian/)
+to find out how to install Docker on Debian.
 
 ```bash
-docker-compose build && docker-compose up -d
+docker compose build && docker compose up -d
 ```
 
 3. Configure Nginx proxy.
@@ -34,9 +34,13 @@ Insert the following configuration:
 server {
 	listen                80;
 	server_name           <your_domain_name>;
-	
+
 	location / {
         proxy_pass        http://localhost:8000;
+        proxy_set_header  Host              $host;
+        proxy_set_header  X-Real-IP         $remote_addr;
+        proxy_set_header  X-Forwarded-For   $proxy_add_x_forwarded_for;
+        proxy_set_header  X-Forwarded-Proto $scheme;
     }
 }
 ```
@@ -51,8 +55,8 @@ ln -s /etc/nginx/sites-available/secure.conf /etc/nginx/sites-enabled/
 4. Generate SSL certificates. We recommend to use LetsEncrypt to generate
 valid SSL certificates.
 
-Check [this document](https://certbot.eff.org/lets-encrypt/debianstretch-nginx)
-to find out how to install Certbot for Nginx on Debian 9.
+Check [this document](https://certbot.eff.org/instructions?ws=nginx&os=debian)
+to find out how to install Certbot for Nginx on Debian.
 
 After installation run the following command to automatically generate
 certificates for `<your_domain_name>` specified in Nginx configuration:
@@ -66,25 +70,27 @@ It will also create cron job to renew certificates automatically before they exp
 
 5. Now you should be able to open `https://<your_domain_name>` in browser.
 
-## Development 
+## Development
 
 To run development server locally:
 
 ```bash
 cd <project_dir>
-virtualenv -p python3.7 venv
+python3.13 -m venv venv
 source venv/bin/activate
-pip install -r requirements.txt
-pip install uwsgi
-uwsgi --ini uwsgi.ini
+pip install -r requirements-dev.txt
+gunicorn --config gunicorn.conf.py
 ```
 
 **NOTE** You need Redis server installed somewhere. For example, run it
 locally in Docker:
 
 ```bash
-docker run -d -p 6379:6379 --name redis redis
+docker run -d -p 6379:6379 --name redis redis:8-alpine
 ```
+
+**NOTE** `requirements.txt` holds the runtime dependencies only.
+`requirements-dev.txt` includes those plus the test and lint tooling.
 
 ### Run tests
 
@@ -97,4 +103,10 @@ To see coverage report
 ```bash
 coverage run -m pytest
 coverage report
+```
+
+### Lint
+
+```bash
+ruff check .
 ```

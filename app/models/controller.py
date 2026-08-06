@@ -5,10 +5,11 @@ from app.models.encryption import Encryption
 
 
 # TODO: Rename to EncryptionService?
-class EncryptionController(object):
+class EncryptionController:
     """
     TODO: Rename class and add description
     """
+    @staticmethod
     def encrypt(message, ttl=86400):
         """
         This method takes message, encrypt and place encrypted message
@@ -25,10 +26,11 @@ class EncryptionController(object):
             message
         )
 
-        # Save in Redis
-        redis.hmset(
+        # Save in Redis. HMSET is deprecated both in redis-py and in Redis
+        # itself since 4.0, HSET with a mapping is the replacement.
+        redis.hset(
             key_hash,
-            {
+            mapping={
                 'nonce': nonce,
                 'ciphertext': ciphertext,
                 'tag': tag
@@ -41,6 +43,7 @@ class EncryptionController(object):
 
         return key
 
+    @staticmethod
     def decrypt(key):
         """
         This method takes private key and tries to find encrypted message and

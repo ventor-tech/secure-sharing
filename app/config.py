@@ -3,14 +3,20 @@ import os
 
 from dotenv import load_dotenv
 from redis import Redis
-from fakeredis import FakeRedis
+
+try:
+    from fakeredis import FakeRedis
+except ImportError:
+    # fakeredis is a development-only dependency and is intentionally absent
+    # from production installs. Only TestConfiguration needs it.
+    FakeRedis = None
 
 
 # Load secure configuration parameters
 load_dotenv()
 
 
-class BaseConfiguration(object):
+class BaseConfiguration:
     """Class with common configuration variables"""
     DEBUG = False
     DEV = False

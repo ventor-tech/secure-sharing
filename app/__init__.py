@@ -17,14 +17,14 @@ def create_app():
     # Initialize extensions
     from app.extensions import redis
 
-    # Set Redis Provider. Needed to add ability to use different providers
-    # if required and to simplify testing. By default it is redis.Redis.
-    redis.provider_class = app.config['REDIS_PROVIDER']
+    # The client class comes from the REDIS_PROVIDER config value. This adds
+    # the ability to use different providers if required and simplifies
+    # testing. By default it is redis.Redis.
     redis.init_app(app)
 
     # Register blueprints
-    from app.views.app import app_routes
     from app.views.api import api_routes
+    from app.views.app import app_routes
 
     app.register_blueprint(app_routes)
     app.register_blueprint(api_routes, url_prefix='/api')

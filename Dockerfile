@@ -1,37 +1,27 @@
-FROM python:3.7
+FROM python:3.13-slim
 
-LABEL maintainer "Alexander Pashuk"
-LABEL description "Secure Sharing: App to share sensitive information throught one-time links"
+LABEL maintainer="Alexander Pashuk"
+LABEL description="Secure Sharing: App to share sensitive information through one-time links"
 
-ENV DEBIAN_FRONTEND noninteractive
-
-RUN apt-get update && apt-get install -y apt-utils
-
-RUN apt-get update && apt-get install -y \
-     python3-dev
-
-# RUN apt-get install -y \
-#      python3-pip
-
-RUN apt-get update && apt-get install -y --no-install-recommends \
-    uwsgi \
-    uwsgi-plugin-python \
-    uwsgi-plugin-python3
-
-
-RUN apt-get clean \
- && apt-get autoremove \
- && rm -rf /var/lib/apt/lists/*
-
-# Copy app
-COPY ./ /opt/app/
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1
 
 WORKDIR /opt/app
 
-# Install requirements
+# Install requirements first so this layer stays cached across code changes
+COPY requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
-RUN pip install --no-cache-dir uwsgi
+
+# Copy app
+COPY . .
+
+# Run as an unprivileged user
+RUN useradd --create-home --shell /usr/sbin/nologin app \
+ && chown -R app:app /opt/app
+USER app
 
 EXPOSE 8000
 
-CMD uwsgi --ini uwsgi.ini
+CMD ["gunicorn", "--config", "gunicorn.conf.py"]

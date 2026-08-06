@@ -3,7 +3,7 @@ import secrets
 from Cryptodome.Cipher import AES
 
 
-class Encryption(object):
+class Encryption:
     """
     This class implements methods to work with AES encryption.
 

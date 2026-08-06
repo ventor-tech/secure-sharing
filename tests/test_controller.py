@@ -5,7 +5,7 @@ from app.extensions import redis
 from app.models.controller import EncryptionController
 
 
-def test_encryption_with_empty_message():
+def test_encryption_with_empty_message(client):
     """
     Test if encryption return error to request with no message
     """
@@ -64,7 +64,7 @@ def test_encryption_with_positive_ttl(client):
     data = redis.hgetall(key_hash)
 
     # redis.hgetall() returns empty dict when key not exists
-    assert data == dict()
+    assert data == {}
 
 
 def test_encryption_with_negative_ttl(client):
@@ -90,7 +90,7 @@ def test_encryption_with_negative_ttl(client):
     assert redis.ttl(key_hash) == -1
 
 
-def test_decryption_with_wrong_key():
+def test_decryption_with_wrong_key(client):
     """
     Test if encryption return error to request with empty message
     """

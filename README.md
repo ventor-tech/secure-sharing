@@ -1,6 +1,6 @@
 # Secure Sharing
 
-[![Build Status](https://travis-ci.com/ventor-tech/secure-sharing.svg?branch=master)](https://travis-ci.com/ventor-tech/secure-sharing)
+[![CI](https://github.com/ventor-tech/secure-sharing/actions/workflows/ci.yml/badge.svg)](https://github.com/ventor-tech/secure-sharing/actions/workflows/ci.yml)
 [![codecov](https://codecov.io/gh/ventor-tech/secure-sharing/branch/master/graph/badge.svg)](https://codecov.io/gh/ventor-tech/secure-sharing)
 
 <a href="/docs/images/screenshots.png"><img src="docs/images/screenshots.png"></a>
@@ -11,7 +11,10 @@ App written with Python and JavaScript using the following tools:
 * [Flask](https://palletsprojects.com/p/flask/) as web application framework
 * [PyCryptodome](https://pycryptodome.readthedocs.io/en/latest/index.html) as cryptographic framework
 * [Redis](https://redis.io/) as a storage for messages
-* [Bootstrap 4](https://getbootstrap.com/) as a frond-end toolkit
+* [Bootstrap 5](https://getbootstrap.com/) as a front-end toolkit
+* [Gunicorn](https://gunicorn.org/) as WSGI server
+
+Requires Python 3.13.
 
 You can test service [here](https://share.ventor.tech).
 

@@ -1,17 +1,30 @@
-version: '3'
 services:
     web:
         container_name: secure_sharing
         build: .
+        # Configuration is injected at runtime rather than baked into the
+        # image. Compose reads the .env file in this directory, so copying
+        # .env.example to .env overrides any of the defaults below.
+        environment:
+            CONFIG: ${CONFIG:-app.config.ProdConfiguration}
+            FLASK_DEBUG: ${FLASK_DEBUG:-false}
+            REDIS_URL: ${REDIS_URL:-redis://redis:6379/0}
+            SECRET_KEY: ${SECRET_KEY:-}
         ports:
             - 127.0.0.1:8000:8000
         restart: always
         depends_on:
-            - redis
+            redis:
+                condition: service_healthy
     redis:
-        image: redis
+        image: redis:8-alpine
         restart: always
         volumes:
             - ./redis-data:/data
         expose:
             - 6379
+        healthcheck:
+            test: ["CMD", "redis-cli", "ping"]
+            interval: 10s
+            timeout: 3s
+            retries: 5

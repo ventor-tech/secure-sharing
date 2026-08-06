@@ -12,7 +12,7 @@ let Home = {
     render: function () {
         let view =  /*html*/`
             <section id="notification" class="section">
-                <div class="jumbotron alert alert-warning p-5">
+                <div class="alert alert-warning p-5">
                     <h1 class="display-5 text-danger">This message will be removed from our server!</h1>
                     <p class="lead">
                         You will not be able to view this note again.
@@ -41,7 +41,7 @@ let Home = {
                             If you need access to this information again please copy it to a secure location.
                         </p>
                     </div>
-                    <div class="form-group">
+                    <div class="mb-3">
                         <textarea class="form-control" name="text" id="message" rows="5" readonly></textarea>
                     </div>
                     <button id="copy" class="btn btn-primary">Copy message</button>

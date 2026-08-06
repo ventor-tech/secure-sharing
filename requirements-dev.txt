@@ -1,0 +1,6 @@
+-r requirements.txt
+
+coverage==7.15.3
+fakeredis==2.37.0
+pytest==9.1.1
+ruff==0.16.1

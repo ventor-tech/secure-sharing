@@ -1,5 +1,4 @@
-from flask import Blueprint, render_template, redirect, url_for
-
+from flask import Blueprint, redirect, render_template, url_for
 
 app_routes = Blueprint(
     'app_routes',

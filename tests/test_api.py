@@ -66,7 +66,7 @@ def test_decryption(client):
     key = response.json['key']
     message = 'Hello World.'
 
-    response = client.get('/api/decrypt/{}'.format(key))
+    response = client.get(f'/api/decrypt/{key}')
 
     assert 'message' in response.json
     assert response.json['message'] == message

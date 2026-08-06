@@ -10,8 +10,16 @@ api_routes = Blueprint(
 
 @api_routes.route('/encrypt/', strict_slashes=False, methods=['POST'])
 def encrypt_message():
-    message = request.json.get('message', '').strip()
-    ttl = request.json.get('ttl', 24*60*60)  # By default store 1 day
+    # Since Flask 2.1 `request.json` aborts with an HTML 415 page when the
+    # request is not JSON. The client always expects a JSON body, so parse
+    # leniently and fall through to the regular JSON error below instead.
+    payload = request.get_json(silent=True)
+
+    if not isinstance(payload, dict):
+        payload = {}
+
+    message = payload.get('message', '').strip()
+    ttl = payload.get('ttl', 24*60*60)  # By default store 1 day
 
     if not message:
         return jsonify({'error': 'No message specified'}), 400
